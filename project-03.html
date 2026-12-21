@@ -553,12 +553,13 @@
 </div>
 
 <div class="text-spread reveal" style="padding-bottom:2rem;">
-  <div class="spread-label">Field Notes from<br>A Tropical Island</div>
+  <div class="spread-label">Field Notes from<br>A Tropical Island (2025)</div>
   <div class="spread-content">
-    <h3 class="spread-heading">56 pages. One bird's life, start to finish.</h3>
+    <h3 class="spread-heading">Selected Pages / Preview (56-page artist’s book)</h3>
     <p class="spread-body">
-      Designed as a handheld companion to the ceramic sculptures, the booklet translates one month of field ringing data — egg flotation tests, banding records, individual observations — into an accessible visual narrative. Flip through all 56 pages below.
+      Designed as a handheld companion to the ceramic sculptures, the booklet translates one month of field ringing data — egg flotation tests, banding records, individual observations — into an accessible visual narrative. Explore nine selected pages below: the cover, surrogate eggs, tracks, scientific illustration, and hand-drawn field notes. The complete book is available by contacting the artist.
     </p>
+    <p class="spread-body"><a href="index.html#contact">Contact the artist for the complete book →</a></p>
   </div>
 </div>
 
@@ -566,15 +567,15 @@
 <div id="flipbook-wrap" class="reveal">
   <div id="flipbook">
     <div id="flipbook-pages" class="single">
-      <img id="page-img-l" src="pages-01.jpg" alt="Booklet page"/>
-      <img id="page-img-r" src="pages-02.jpg" alt="Booklet page" style="display:none"/>
+      <img id="page-img-l" src="pages-01.jpg" alt="Selected preview — cover"/>
+      <img id="page-img-r" src="pages-10.jpg" alt="Booklet page" style="display:none"/>
     </div>
     <div id="flipbook-ui">
       <button id="btn-prev" aria-label="Previous page">←</button>
-      <div id="page-info">
+      <div id="page-info" aria-live="polite" aria-label="Selected preview pages">
         <span id="page-current">1</span>
         <span style="opacity:0.35"> / </span>
-        <span id="page-total">56</span>
+        <span id="page-total">9 selected pages</span>
       </div>
       <button id="btn-next" aria-label="Next page">→</button>
     </div>
@@ -687,22 +688,21 @@ document.querySelectorAll('.full-bleed img').forEach(img => {
   }, { passive: true });
 });
 // ── FLIPBOOK (2-page spread) ──
-// Page 1 = cover (single). Pages 2-56 shown as left+right pairs.
-// Spread index: 0 = cover(p1), 1 = p2+p3, 2 = p4+p5 … 27 = p54+p55, 28 = p56(single)
-const TOTAL_PAGES = 56;
+// Only these nine selected pages are published in the current site.
 const pagesContainer = document.getElementById('flipbook-pages');
-const imgL      = document.getElementById('page-img-l');
-const imgR      = document.getElementById('page-img-r');
-const pageCur   = document.getElementById('page-current');
-const btnPrev   = document.getElementById('btn-prev');
-const btnNext   = document.getElementById('btn-next');
-const thumbStrip= document.getElementById('flipbook-thumb-strip');
-
-// Build spread list: each entry = [leftPage, rightPage|null]
-const spreads = [[1, null]]; // cover
-for (let p = 2; p <= TOTAL_PAGES; p += 2) {
-  spreads.push([p, p + 1 <= TOTAL_PAGES ? p + 1 : null]);
-}
+const imgL = document.getElementById('page-img-l');
+const imgR = document.getElementById('page-img-r');
+const pageCur = document.getElementById('page-current');
+const btnPrev = document.getElementById('btn-prev');
+const btnNext = document.getElementById('btn-next');
+const thumbStrip = document.getElementById('flipbook-thumb-strip');
+const spreads = [[1, null], [10, 11], [16, 17], [24, 25], [30, 31]];
+const descriptions = {
+  1: 'Cover', 10: 'Surrogate eggs and field notes', 11: 'Surrogate eggs in the field',
+  16: 'Bird tracks and field measurements', 17: 'Bird tracks marked in sand',
+  24: 'Incubation scientific illustration, left', 25: 'Incubation scientific illustration, right',
+  30: 'Hand-drawn field notes, left', 31: 'Hand-drawn field notes, right'
+};
 const TOTAL_SPREADS = spreads.length;
 let currentSpread = 0;
 
@@ -719,16 +719,16 @@ function goTo(idx) {
 
     pagesContainer.className = isSingle ? 'single' : '';
     imgL.src = `pages-${pad(lp)}.jpg`;
-    imgL.alt = `Page ${lp}`;
+    imgL.alt = `Selected page — ${descriptions[lp]}`;
 
     if (!isSingle) {
       imgR.style.display = 'block';
       imgR.src = `pages-${pad(rp)}.jpg`;
-      imgR.alt = `Page ${rp}`;
-      pageCur.textContent = `${lp}–${rp}`;
+      imgR.alt = `Selected page — ${descriptions[rp]}`;
+      pageCur.textContent = `${idx * 2}–${idx * 2 + 1}`;
     } else {
       imgR.style.display = 'none';
-      pageCur.textContent = `${lp}`;
+      pageCur.textContent = `1`;
     }
 
     btnPrev.disabled = idx === 0;
@@ -751,7 +751,7 @@ spreads.forEach(([lp], idx) => {
   const img = document.createElement('img');
   img.className = 'thumb' + (idx === 0 ? ' active' : '');
   img.src = `pages-${pad(lp)}.jpg`;
-  img.alt = `Spread ${idx + 1}`;
+  img.alt = `Preview ${idx + 1}: ${descriptions[lp]}`;
   img.addEventListener('click', () => goTo(idx));
   thumbStrip.appendChild(img);
 });
