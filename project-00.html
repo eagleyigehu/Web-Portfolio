@@ -235,6 +235,8 @@
   }
   .end-btn:hover { color:rgba(245,240,232,0.9); border-color:rgba(168,200,176,0.48); }
 </style>
+<script>window.portfolioCopy=[["The Mythical Bird — Emma Hu","神话鸟｜胡逸格"],["Interactive Visual Novel · Demo","互动视觉小说 · 试玩版"],["The Mythical Bird","神话鸟"],["神 话 鸟","神 话 鸟"],["A Science Communication Visual Novel · 科学传播互动叙事","科学传播互动叙事","A Science Communication Visual Novel"],["Click to Begin · 点击开始","点击开始","Click to Begin"],["← Back","← 返回"],["click · 点击继续","点击继续","Click to continue"],["To be continued...","未完待续"],["未完待续","未完待续"],["感谢游玩 Demo · Thank you for playing the demo","感谢试玩","Thank you for playing the demo"],["敬请期待完整版 · Full version coming soon","敬请期待完整版","Full version coming soon"],["Play Again · 重玩","再玩一次","Play Again"],["← Portfolio","← 作品集"],["Dr. Lin Wei","林蔚博士"],["Mara","玛拉"],["Field Log · 野外记录","野外记录","Field Log"],["Mara · 玛拉","玛拉","Mara"],["Dr. Lin Wei · 林蔚博士","林蔚博士","Dr. Lin Wei"],["System Alert · 系统警报","系统警报","System Alert"],["Ch.1 Island No.5 · 五号岛","第一章 · 五号岛","Ch.1 Island No.5"],["Ch.2 Signal · 信号","第二章 · 信号","Ch.2 Signal"],["Ch.2 Anomaly · 异常","第二章 · 异常","Ch.2 Anomaly"],["Ch.3 The Pattern · 规律","第三章 · 规律","Ch.3 The Pattern"],["Ch.3 Decision · 决策","第三章 · 决策","Ch.3 Decision"],["Ending A · 结局A — Social Attraction","结局 A · 社群吸引","Ending A — Social Attraction"],["Ending B · 结局B — Interception","结局 B · 拦截","Ending B — Interception"]];</script>
+<script defer src="language.js"></script>
 </head>
 <body>
 
@@ -505,7 +507,7 @@ function showLine(){
   enEl.classList.remove('done'); hint.classList.remove('show');
   dBox.classList.add('visible');
   setPortraits(l.who);
-  typeText(l.en,l.zh);
+  typeText(document.documentElement.lang==='zh-CN'?l.zh:l.en,'');
 }
 
 function typeText(en,zh){
@@ -524,7 +526,7 @@ function typeText(en,zh){
 function skipType(){
   clearInterval(timer);
   const l=story[scene].lines[line];
-  enEl.textContent=l.en; zhEl.textContent=l.zh;
+  enEl.textContent=document.documentElement.lang==='zh-CN'?l.zh:l.en; zhEl.textContent='';
   typing=false; enEl.classList.add('done');
   setTimeout(()=>hint.classList.add('show'),80);
 }
@@ -541,7 +543,7 @@ function showChoices(choices){
   choices.forEach((c,i)=>{
     const btn=document.createElement('button');
     btn.className='choice-btn';
-    btn.innerHTML=`<span class="choice-num">${String(i+1).padStart(2,'0')}</span><span class="choice-en">${c.en}</span><span class="choice-zh">${c.zh}</span>`;
+    btn.innerHTML=`<span class="choice-num">${String(i+1).padStart(2,'0')}</span><span class="choice-en">${document.documentElement.lang==='zh-CN'?c.zh:c.en}</span><span class="choice-zh">${c.zh}</span>`;
     btn.addEventListener('click',()=>{hideChoices();trans(c.next);});
     choicesEl.appendChild(btn);
   });
@@ -574,6 +576,12 @@ document.getElementById('replay-btn').addEventListener('click',()=>{
   scene=0;line=0;loadScene(0);
 });
 </script>
-</body>
+<script>
+document.addEventListener('portfolio-language',()=>{
+  if(!started)return;
+  if(choicesEl.classList.contains('visible')){showChoices(story[scene].choices);return;}
+  if(story[scene]?.lines[line] && dBox.classList.contains('visible'))skipType();
+});
+</script></body>
 </html>
 
